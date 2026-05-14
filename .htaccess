@@ -1,0 +1,9 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine on
+    
+    # Don't apply rules if the request is already for the public folder
+    RewriteCond %{REQUEST_URI} !^/public/
+    
+    # Internal rewrite: send everything to public/index.php
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
