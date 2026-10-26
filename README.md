@@ -1,78 +1,205 @@
 # 🏦 SecureBank - Advanced Banking Management System
 
-A professional banking application built with **Laravel 11** and **Tailwind CSS**. This platform provides a secure environment for users to manage accounts and track financial transactions using a clean, Blade-based interface.
+# SecureBank - Advanced Banking Management System
 
-## 🌟 Core Features
+SecureBank is a full-stack, enterprise-grade banking application built with Laravel 12, Laravel Breeze, and Tailwind CSS. The platform provides a secure digital banking environment where end users can establish financial accounts, execute real-time monetary transactions, download statements, and track their complete ledger history. Additionally, SecureBank features a dedicated administrative portal that allows operations teams to monitor global liquidity, manage user access, audit transactions, and enforce security policies.
 
-### For Users
-- **Secure Authentication:** Robust login, registration, and password recovery via **Laravel Breeze (Blade)**.
-- **Dashboard Overview:** Real-time balance updates and account summaries.
-- **Account Management:** Support for **Savings** (with APY) and **Checking** accounts.
-- **Transactions:** Seamless Deposits, Withdrawals, and Transfers with automated logging.
-- **Tailwind UI:** A responsive, modern interface styled with **Tailwind CSS**[cite: 3, 4].
-
-### For Administrators
-- **Admin Portal:** Specialized access to oversee all accounts and system-wide transactions.
-- **User Management:** Monitor active users and account statuses[cite: 4].
+The platform leverages PostgreSQL as its primary transactional database, uses Laravel Breeze for robust authentication scaffolding, and incorporates extensions for PDF statement downloads (DomPDF) and Progressive Web App (PWA) functionality.
 
 ---
 
-## 🛠️ Technical Stack
+## Table of Contents
 
-- **Backend:** Laravel 11 (PHP 8.2+)[cite: 3, 4]
-- **Frontend:** Laravel Blade Templates[cite: 3]
-- **Styling:** Tailwind CSS[cite: 3, 4]
-- **Database:** PostgreSQL (Primary) / MySQL[cite: 3, 4]
-- **Security:** CSRF Protection, Bcrypt Hashing, Server-side validation[cite: 3, 4]
+- Features
+- Access Credentials
+- System Architecture & Tech Stack
+- Prerequisites & Requirements
+- Detailed Installation Guide
+- PostgreSQL Database Configuration
+- License
 
 ---
 
-## 🚀 Installation & Setup Guide
+## Features
 
-Follow these steps exactly to get the project running on your local machine:
+### User Experience & Financial Management
 
-### 1. Prerequisites
-- PHP 8.2 or higher
-- Composer
-- Node.js & NPM
-- XAMPP / PostgreSQL
+- Account Creation & Provisioning: Users can create and manage multiple bank account types including Savings Accounts (featuring automated APY interest calculations) and Checking Accounts.
+- Account Tracking & Portfolio Overview: Real-time dashboard providing a unified view of total net worth, individual account balances, account numbers, and active status indicators.
+- Transaction Execution Engine: Perform instant deposits, balance withdrawals with server-side overdrawing checks, and direct account-to-account funds transfers.
+- Interactive Ledger & PDF Statements: Detailed chronological transaction history complete with unique reference IDs, sender/receiver details, timestamps, and downloadable PDF statements powered by DomPDF.
+- PWA & Mobile Responsiveness: Mobile-optimized Progressive Web App integration enabling users to install and access their bank portal seamlessly on any device.
 
-### 2. Clone and Install Dependencies
+### Administrative & System Control Panel
+
+- Operations Control Center: Comprehensive oversight dashboard displaying total bank deposits, global transaction counts, active account metrics, and overall platform liquidity.
+- User Access Management: Administrative capability to inspect customer profiles, register new accounts manually, modify account permissions, or deactivate/remove users from the system.
+- Global Transaction Auditing: Searchable and filterable master ledger showing all deposits, withdrawals, and transfers across the bank for compliance, flag reviews, and fraud prevention.
+- System Monitoring: Real-time application logging and queue management integration for tracking background task execution.
+
+---
+
+## Access Credentials
+
+After running database migrations and seeders (php artisan migrate --seed), you can sign into the application using the following default accounts:
+
+### User Account Credentials
+- Portal URL: http://127.0.0.1:8000/login
+- Email Address: samuel@example.com
+- Password: password123
+
+### Administrator Credentials
+- Portal URL: http://127.0.0.1:8000/admin/login
+- Email Address: administrator@bank.com
+- Password: AdminPass123!
+
+---
+
+## System Architecture & Tech Stack
+
+- Framework: Laravel 12.0
+- Authentication: Laravel Breeze 2.3 (Blade Stack)
+- Database Engine: PostgreSQL (Primary database for relational transactions)
+- PDF Generation: Barryvdh Laravel DomPDF 3.1
+- Progressive Web App: Erag Laravel PWA 1.9
+- Development Tools: Laravel Pail, Laravel Pint, Laravel Sail, PestPHP 3.8
+- Frontend Stack: Laravel Blade Templates, Tailwind CSS, Vite, Alpine.js
+- Package Management: Composer (PHP 8.2+) & NPM (Node.js 18+)
+
+---
+
+## Prerequisites & Requirements
+
+Before setting up SecureBank, verify that your local environment meets the following specifications:
+
+- PHP: Version >= 8.2 with PDO, OpenSSL, Mbstring, Tokenizer, XML, Ctype, and BCMath extensions enabled.
+- Database: PostgreSQL >= 13.0 installed and running locally.
+- Composer: Version >= 2.0 installed globally.
+- Node.js & NPM: Node.js >= 18.x and NPM >= 9.x for asset compilation.
+- Git: Installed on your local machine.
+
+---
+
+## Detailed Installation Guide
+
+Follow these step-by-step instructions to set up SecureBank on your machine.
+
+### 1. Clone the Repository
+
+Open your terminal and clone the repository:
+
 ```bash
-# Clone the repository
-git clone [https://github.com/Samngaburi/securebank.git](https://github.com/Samngaburi/securebank.git)
+git clone https://github.com/Samngaburi/securebank.git
 cd securebank
+```
 
-# Install Backend dependencies
+### 2. Install Dependencies
+
+Install PHP dependencies using Composer:
+
+```bash
 composer install
+```
 
-# Install Frontend dependencies
+Install frontend JavaScript dependencies using NPM:
+
+```bash
 npm install
+```
 
-# Create the .env file from the example
+### 3. Configure Environment Variables
+
+Create your environment configuration file:
+
+Linux / macOS / PowerShell:
+```bash
 cp .env.example .env
+```
 
-# Generate the application encryption key
-php artisan key:generate
+Windows Command Prompt:
+```cmd
+copy .env.example .env
+```
 
-Open the .env file and update these lines with your actual database credentials:
+Open the .env file and configure your PostgreSQL database parameters:
 
+```env
+APP_NAME=SecureBank
+APP_ENV=local
+APP_KEY=
+APP_DEBUG=true
+APP_URL=http://127.0.0.1:8000
 
+# PostgreSQL Database Settings
 DB_CONNECTION=pgsql
 DB_HOST=127.0.0.1
 DB_PORT=5432
 DB_DATABASE=securebank
-DB_USERNAME=your_username
-DB_PASSWORD=your_password
+DB_USERNAME=postgres
+DB_PASSWORD=your_postgres_password
+```
 
-# Require the Breeze package
-composer require laravel/breeze --dev
+Generate a fresh application encryption key:
 
-# Install the Blade/Tailwind stack
-php artisan breeze:install blade
+```bash
+php artisan key:generate
+```
 
+### 4. Database Setup & Migrations
+
+Ensure your PostgreSQL service is running. Open psql, pgAdmin, or DBeaver and create the target database:
+
+```sql
+CREATE DATABASE securebank;
+```
+
+Run database migrations along with the seeders to populate default user and admin accounts in terminal:
+
+```bash
 php artisan migrate --seed
+```
 
-php artisan serve
+### 5. Build Frontend Assets
 
+Compile Tailwind CSS styles and assets for development:
+
+```bash
 npm run dev
+```
+
+### 6. Run the Application
+
+Start the local server environment:
+
+```bash
+php artisan serve
+```
+
+Access the application in your browser:
+
+```text
+http://127.0.0.1:8000
+```
+
+---
+
+## PostgreSQL Database Configuration
+
+SecureBank relies on PostgreSQL for strict transactional integrity and relational data safety. Ensure your database connection settings inside .env match your local PostgreSQL server configuration:
+
+- Default PostgreSQL Port: 5432
+- Connection Driver: pgsql
+- Encoding: UTF8
+
+If you experience connection issues, verify that the pgsql extension is enabled in your php.ini file:
+
+```ini
+extension=pdo_pgsql
+extension=pgsql
+```
+
+---
+
+## License
+
+The SecureBank application is open-sourced software licensed under the MIT license.
